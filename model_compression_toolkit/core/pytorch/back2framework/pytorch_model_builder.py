@@ -372,6 +372,8 @@ class PytorchModel(torch.nn.Module):
                                                       args,
                                                       node_to_output_tensors_dict)
 
+            # NOTE:2026-01-02:jgerity:Anatoli's patch to skip unsupported tensors
+            # see discussion on Slack: https://neurala.slack.com/archives/C08C5GPUU73/p1767211165253939
             if len(input_tensors) == 1 and hasattr(input_tensors[0], "dtype") and input_tensors[0].dtype == torch.int64:
                 use_activation_quantization = False
                 activation_quantization_fn = None
