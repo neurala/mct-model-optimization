@@ -371,7 +371,12 @@ class PytorchModel(torch.nn.Module):
                                                       self.graph,
                                                       args,
                                                       node_to_output_tensors_dict)
-            use_activation_quantization, activation_quantization_fn = self._get_activation_quantization_fn(node)
+
+            if len(input_tensors) == 1 and hasattr(input_tensors[0], "dtype") and input_tensors[0].dtype == torch.int64:
+                use_activation_quantization = False
+                activation_quantization_fn = None
+            else:
+                use_activation_quantization, activation_quantization_fn = self._get_activation_quantization_fn(node)
 
             # Run node operation and fetch outputs
             out_tensors_of_n, out_tensors_of_n_float = _run_operation(node,
